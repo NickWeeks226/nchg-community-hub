@@ -1,6 +1,4 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { SpellingProvider } from "@/contexts/SpellingContext";
-import { LanguageProvider } from "@/contexts/LanguageContext";
 import CookieConsent from "@/components/CookieConsent";
 import ScrollToTop from "@/components/ScrollToTop";
 import Header from "@/components/Header";
@@ -13,8 +11,7 @@ import CookiesPolicy from "./pages/CookiesPolicy";
 import TermsOfService from "./pages/TermsOfService";
 
 const App = () => (
-  <LanguageProvider>
-    <SpellingProvider>
+  <>
       <CookieConsent />
       <BrowserRouter>
         <ScrollToTop />
@@ -29,8 +26,7 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
-    </SpellingProvider>
-  </LanguageProvider>
+  </>
 );
 
 export default App;

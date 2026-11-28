@@ -3,9 +3,7 @@ import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Phone, MapPin } from "lucide-react";
 import contactHero from "@/assets/contact-hero.webp";
-import { useLanguage } from "@/contexts/LanguageContext";
 const Contact = () => {
-  const { t } = useLanguage();
   
   return <div className="min-h-screen bg-background">
       <Helmet>
@@ -24,9 +22,9 @@ const Contact = () => {
           <div className="absolute inset-0 bg-primary/75" />
           <div className="container mx-auto max-w-6xl text-center relative z-10">
             <h1 className="text-4xl md:text-6xl font-display font-bold text-primary-foreground mb-6">
-              {t('contact.hero.title')}
+              {"Get In Touch"}
             </h1>
-            <p className="text-xl text-primary-foreground/90 max-w-3xl mx-auto">{t('contact.hero.subtitle')}</p>
+            <p className="text-xl text-primary-foreground/90 max-w-3xl mx-auto">{"Ready to transform your titanium manufacturing? Our experts are here to help you optimise your Ti64 processes and unlock sustainable growth opportunities."}</p>
           </div>
         </section>
 
@@ -37,10 +35,10 @@ const Contact = () => {
               <div className="space-y-8">
                 <div className="text-center">
                   <h2 className="text-3xl font-display font-bold text-foreground mb-6">
-                    {t('contact.info.heading')}
+                    {"Contact Information"}
                   </h2>
                   <p className="text-muted-foreground mb-8">
-                    {t('contact.info.subtitle')}
+                    {"Speak directly with our titanium experts and discover how we can accelerate your manufacturing success."}
                   </p>
                 </div>
 
@@ -50,11 +48,11 @@ const Contact = () => {
                       <div className="flex items-start space-x-4">
                         <Mail className="h-6 w-6 text-primary mt-1" />
                         <div>
-                          <h3 className="font-semibold text-foreground mb-1">{t('contact.email.heading')}</h3>
+                          <h3 className="font-semibold text-foreground mb-1">{"Email"}</h3>
                           <a href="mailto:jemma@nchg.co.uk" className="text-primary hover:underline">
                             jemma@nchg.co.uk
                           </a>
-                          <p className="text-sm text-muted-foreground mt-1">{t('contact.email.description')}</p>
+                          <p className="text-sm text-muted-foreground mt-1">{"For all inquiries and partnerships"}</p>
                         </div>
                       </div>
                     </CardContent>
@@ -65,7 +63,7 @@ const Contact = () => {
                       <div className="flex items-start space-x-4">
                         <Phone className="h-6 w-6 text-primary mt-1" />
                         <div>
-                          <h3 className="font-semibold text-foreground mb-1">{t('contact.phone.heading')}</h3>
+                          <h3 className="font-semibold text-foreground mb-1">{"Phone"}</h3>
                           <a href="tel:+447823489248" className="text-primary hover:underline">
                             +44 (0) 7823 489 248
                           </a>
@@ -79,11 +77,11 @@ const Contact = () => {
                       <div className="flex items-start space-x-4">
                         <MapPin className="h-6 w-6 text-primary mt-1" />
                         <div>
-                          <h3 className="font-semibold text-foreground mb-1">{t('contact.address.heading')}</h3>
+                          <h3 className="font-semibold text-foreground mb-1">{"Address"}</h3>
                           <p className="text-muted-foreground">
                             Sutherland Works, Longton, United Kingdom
                           </p>
-                          <p className="text-sm text-muted-foreground mt-1">{t('contact.address.note')}</p>
+                          <p className="text-sm text-muted-foreground mt-1">{"By appointment only"}</p>
                         </div>
                       </div>
                     </CardContent>

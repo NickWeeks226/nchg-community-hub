@@ -3,21 +3,18 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
-import { LanguageSelector } from "@/components/LanguageSelector";
-import { useLanguage } from "@/contexts/LanguageContext";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
-  const { tr } = useLanguage();
 
   const navItems = [
-    { label: tr("Home", "Startseite"), href: "/" },
-    { label: tr("Products", "Produkte"), href: "/products" },
-    { label: tr("Measurement", "Messung"), href: "/#services" },
-    { label: tr("Results", "Ergebnisse"), href: "/#case-study" },
-    { label: tr("Team", "Team"), href: "/#team" },
-    { label: tr("Contact", "Kontakt"), href: "/contact" },
+    { label: "Home", href: "/" },
+    { label: "Products", href: "/products" },
+    { label: "Measurement", href: "/#services" },
+    { label: "Results", href: "/#case-study" },
+    { label: "Team", href: "/#team" },
+    { label: "Contact", href: "/contact" },
   ];
 
   const linkClass = (href: string) =>
@@ -43,10 +40,6 @@ const Header = () => {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center">
-            <LanguageSelector />
-          </div>
-
           <Button
             variant="ghost"
             size="icon"
@@ -71,9 +64,6 @@ const Header = () => {
                   {item.label}
                 </Link>
               ))}
-              <div className="pt-4 border-t border-border/50">
-                <LanguageSelector />
-              </div>
             </nav>
           </div>
         )}

@@ -2,15 +2,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { TrendingDown, PoundSterling, Leaf, Package } from "lucide-react";
-import { useLanguage } from "@/contexts/LanguageContext";
 
 const CaseStudy = () => {
-  const { tr } = useLanguage();
   const stats = [
-  { icon: Package, label: tr("Sieve-rejected assessed", "Bewertetes Siebrückstandspulver"), value: "500–600 kg" },
-  { icon: TrendingDown, label: tr("Confirmed recoverable", "Bestätigt rückgewinnbar"), value: "50%" },
-  { icon: PoundSterling, label: tr("Net customer value", "Netto-Kundennutzen"), value: "£39,000" },
-  { icon: Leaf, label: tr("CO₂ avoided", "Vermiedenes CO₂"), value: tr("4.8 tonnes", "4,8 Tonnen") },
+  { icon: Package, label: "Sieve-rejected assessed", value: "500–600 kg" },
+  { icon: TrendingDown, label: "Confirmed recoverable", value: "50%" },
+  { icon: PoundSterling, label: "Net customer value", value: "£39,000" },
+  { icon: Leaf, label: "CO₂ avoided", value: "4.8 tonnes" },
 ];
 
   return (
@@ -18,13 +16,13 @@ const CaseStudy = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
         <div className="text-center mb-12">
           <div className="inline-flex items-center space-x-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-2 mb-4">
-            <span className="text-sm font-medium text-primary">{tr("Flagship case study", "Leuchtturm-Fallstudie")}</span>
+            <span className="text-sm font-medium text-primary">{"Flagship case study"}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-display font-bold text-foreground mb-4">
-            {tr("Atherton Bikes: recovering sieve-rejected Ti64", "Atherton Bikes: Rückgewinnung von ausgesiebtem Ti64")}
+            {"Atherton Bikes: recovering sieve-rejected Ti64"}
           </h2>
           <p className="text-lg text-foreground/80 max-w-3xl mx-auto">
-            {tr("NCHG applied its on-site qualification technique to Ti64 powder that Atherton Bikes' standard sieving process had rejected as waste — and put half of it back into the machine.", "NCHG wendete sein Vor-Ort-Qualifizierungsverfahren auf Ti64-Pulver an, das der Standard-Siebprozess von Atherton Bikes als Abfall aussortiert hatte – und brachte die Hälfte davon zurück in die Maschine.")}
+            {"NCHG applied its on-site qualification technique to Ti64 powder that Atherton Bikes' standard sieving process had rejected as waste — and put half of it back into the machine."}
           </p>
         </div>
 
@@ -47,11 +45,11 @@ const CaseStudy = () => {
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button asChild variant="hero" size="lg">
-            <Link to="/contact">{tr("Get in touch", "Kontakt aufnehmen")}</Link>
+            <Link to="/contact">{"Get in touch"}</Link>
           </Button>
           <Button asChild variant="outline" size="lg">
             <a href="/NCHG-AMRC-Ti64-10-90-report.pdf" target="_blank" rel="noopener noreferrer">
-              {tr("Download the AMRC report", "AMRC-Bericht herunterladen")}
+              {"Download the AMRC report"}
             </a>
           </Button>
         </div>

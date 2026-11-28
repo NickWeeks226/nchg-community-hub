@@ -36,7 +36,7 @@ const CookiesPolicy = () => {
             <p>We use cookies for the following purposes:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>To ensure our website functions properly and securely</li>
-              <li>To remember your preferences and settings</li>
+              <li>To remember your cookie choice</li>
               <li>To analyse how visitors use our website and improve performance</li>
               <li>To understand which content is most valuable to our users</li>
             </ul>
@@ -91,23 +91,6 @@ const CookiesPolicy = () => {
               </div>
 
               <div>
-                <h3 className="text-xl font-semibold text-foreground mb-2">Performance & Functionality Cookies</h3>
-                <p>
-                  These cookies remember your preferences and choices to provide enhanced, more personalised features. They may also be used 
-                  to track whether you've already been shown certain content.
-                </p>
-                <div className="bg-muted/30 p-4 rounded-lg mt-2">
-                  <p><strong>Examples:</strong></p>
-                  <ul className="list-disc pl-6 mt-2 space-y-1">
-                    <li>Language preference (English or German)</li>
-                    <li>Spelling preference (UK or US English)</li>
-                  </ul>
-                  <p className="mt-2"><strong>Duration:</strong> Until you clear your browser data (stored in your browser's local storage)</p>
-                  <p><strong>Can be disabled:</strong> Yes, though this may affect functionality</p>
-                </div>
-              </div>
-
-              <div>
                 <h3 className="text-xl font-semibold text-foreground mb-2">Marketing Cookies (Future Use)</h3>
                 <p>
                   We do not currently use marketing or advertising cookies. If we decide to use them in the future, we will update this 
@@ -155,7 +138,7 @@ const CookiesPolicy = () => {
                   your preferences to enable or disable specific cookie categories (except essential cookies, which are always enabled).
                 </p>
                 <p className="mt-2">
-                  You can change your cookie preferences at any time by clicking the cookie preferences link in our website footer.
+                  You can change your choice at any time by clearing this website's data in your browser; the banner will then ask you again.
                 </p>
               </div>
 

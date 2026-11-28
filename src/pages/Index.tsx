@@ -8,10 +8,8 @@ import About from "@/components/About";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { useLanguage } from "@/contexts/LanguageContext";
 
 const Index = () => {
-  const { tr } = useLanguage();
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
@@ -38,16 +36,13 @@ const Index = () => {
         <section className="py-20 px-4 bg-primary text-primary-foreground">
           <div className="container mx-auto max-w-4xl text-center">
             <h2 className="text-3xl sm:text-4xl font-display font-bold mb-4">
-              {tr("Four decades in metal powder. Let's talk.", "Vier Jahrzehnte Erfahrung mit Metallpulver. Sprechen wir.")}
+              {"Four decades in metal powder. Let's talk."}
             </h2>
             <p className="text-lg text-primary-foreground/85 mb-8 max-w-2xl mx-auto">
-              {tr(
-                "Whether you need powder, proof that a change works, or the root cause of a failed build, we'd like to hear from you.",
-                "Ob Sie Pulver brauchen, den Nachweis, dass eine Änderung funktioniert, oder die Ursache eines fehlgeschlagenen Baujobs: Wir freuen uns auf Ihre Nachricht.",
-              )}
+              {"Whether you need powder, proof that a change works, or the root cause of a failed build, we'd like to hear from you."}
             </p>
             <Button asChild variant="secondary" size="lg">
-              <Link to="/contact">{tr("Get in touch", "Kontakt aufnehmen")}</Link>
+              <Link to="/contact">{"Get in touch"}</Link>
             </Button>
           </div>
         </section>

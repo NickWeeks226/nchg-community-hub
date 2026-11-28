@@ -2,33 +2,31 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Mail, Phone, MapPin, Linkedin } from "lucide-react";
 import Logo from "@/components/Logo";
-import { useLanguage } from "@/contexts/LanguageContext";
 
 
 const Footer = () => {
-  const { t, tr } = useLanguage();
   
   const quickLinks = [
-    { label: tr("Home", "Startseite"), href: "/" },
-    { label: tr("Products", "Produkte"), href: "/products" },
-    { label: tr("Measurement", "Messung"), href: "/#services" },
-    { label: tr("Results", "Ergebnisse"), href: "/#case-study" },
+    { label: "Home", href: "/" },
+    { label: "Products", href: "/products" },
+    { label: "Measurement", href: "/#services" },
+    { label: "Results", href: "/#case-study" },
     { label: "Team", href: "/#team" },
-    { label: tr("Contact", "Kontakt"), href: "/contact" },
+    { label: "Contact", href: "/contact" },
   ];
 
   const services = [
-    { label: tr("Ti-6Al-4V powder: Grade 5 and Grade 23", "Ti-6Al-4V-Pulver: Grade 5 und Grade 23"), href: "/products" },
-    { label: tr("Grade 23 Pro and Grade 5 Pro", "Grade 23 Pro und Grade 5 Pro"), href: "/products#grade-23-pro" },
-    { label: tr("In-machine gas flow measurement", "Gasstrom-Messung in der Maschine"), href: "/#services" },
-    { label: tr("Feedstock validation and powder recovery", "Feedstock-Validierung und Pulverrückgewinnung"), href: "/products" },
-    { label: tr("Consignment stocking", "Konsignationslager"), href: "/products" },
+    { label: "Ti-6Al-4V powder: Grade 5 and Grade 23", href: "/products" },
+    { label: "Grade 23 Pro and Grade 5 Pro", href: "/products#grade-23-pro" },
+    { label: "In-machine gas flow measurement", href: "/#services" },
+    { label: "Feedstock validation and powder recovery", href: "/products" },
+    { label: "Consignment stocking", href: "/products" },
   ];
 
   const contact = [
     { icon: Mail, label: "jemma@nchg.co.uk", href: "mailto:jemma@nchg.co.uk", isLink: true },
     { icon: Phone, label: "+44 (0) 7823 489 248", href: "tel:+447823489248", isLink: true },
-    { icon: MapPin, label: tr("Sutherland Works, Longton, United Kingdom", "Sutherland Works, Longton, Vereinigtes Königreich"), isLink: false },
+    { icon: MapPin, label: "Sutherland Works, Longton, United Kingdom", isLink: false },
   ];
 
   return (
@@ -42,7 +40,7 @@ const Footer = () => {
               <Logo variant="white" className="h-12 w-auto md:h-14" />
             </div>
             <p className="text-primary-foreground/80 mb-6">
-              {t('footer.description')}
+              {"Qualified Ti-6Al-4V powder for LPBF and EBM from a resilient British supply chain, and independent measurement inside metal 3D printers."}
             </p>
             <div className="flex space-x-4">
               <Button 
@@ -65,7 +63,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-semibold text-lg mb-4">{t('footer.quickLinks')}</h3>
+            <h3 className="font-semibold text-lg mb-4">{"Quick Links"}</h3>
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
@@ -82,7 +80,7 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h3 className="font-semibold text-lg mb-4">{t('footer.services')}</h3>
+            <h3 className="font-semibold text-lg mb-4">{"Our Services"}</h3>
             <ul className="space-y-3">
               {services.map((service, index) => (
                 <li key={index}>
@@ -99,7 +97,7 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h3 className="font-semibold text-lg mb-4">{t('footer.contact')}</h3>
+            <h3 className="font-semibold text-lg mb-4">{"Contact Us"}</h3>
             <div className="space-y-4">
               {contact.map((item, index) => {
                 const IconComponent = item.icon;
@@ -130,17 +128,17 @@ const Footer = () => {
         {/* Bottom Footer */}
         <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
           <div className="text-primary-foreground/80 text-sm">
-            {t('footer.copyright')}
+            {"© 2025 NCHG Limited. All rights reserved."}
           </div>
           <div className="flex space-x-6 text-sm">
             <a href="/privacy-policy" className="text-primary-foreground/80 hover:text-primary-foreground transition-colors">
-              {t('footer.privacy')}
+              {"Privacy Policy"}
             </a>
             <a href="/terms-of-service" className="text-primary-foreground/80 hover:text-primary-foreground transition-colors">
-              {t('footer.terms')}
+              {"Terms of Service"}
             </a>
             <a href="/cookies-policy" className="text-primary-foreground/80 hover:text-primary-foreground transition-colors">
-              {t('footer.cookies')}
+              {"Cookie Policy"}
             </a>
           </div>
         </div>

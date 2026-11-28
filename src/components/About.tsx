@@ -1,6 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { useLanguage } from "@/contexts/LanguageContext";
 
 // Leadership photos (480px WebP; shown in a 128px circle)
 const claudiaImg = "/leadership/claudia-weeks.webp";
@@ -20,62 +19,49 @@ const metalysisLogo = "/customers/metalysis.png";
 const sheffieldLogo = "/customers/UoS.png";
 
 const About = () => {
-  const { t, tr } = useLanguage();
   
   const leadership = [
     {
       name: "Nick Weeks",
-      role: tr("Founder and Managing Director", "Gründer und Geschäftsführer"),
+      role: "Founder and Managing Director",
       image: nickImg,
-      description: tr(
-        "20 years in aerospace and metal AM: 11 years at Rolls-Royce, technical director at LPW Technology, site director at Carpenter Additive and COO at Wayland Additive.",
-        "20 Jahre in Luft- und Raumfahrt und metallischer AM: 11 Jahre bei Rolls-Royce, Technischer Direktor bei LPW Technology, Standortleiter bei Carpenter Additive und COO bei Wayland Additive."),
+      description: "20 years in aerospace and metal AM: 11 years at Rolls-Royce, technical director at LPW Technology, site director at Carpenter Additive and COO at Wayland Additive.",
     },
     {
       name: "Dr Joseph Oluleke",
-      role: tr("Advisor", "Berater"),
-      image: "",
-      description: tr(
-        "PhD in titanium. Former technical leader at Carpenter Additive and LPW Technology.",
-        "Promotion im Bereich Titan. Ehemaliger technischer Leiter bei Carpenter Additive und LPW Technology."),
+      role: "Advisor",
+      image: "/leadership/joseph-oluleke.webp",
+      description: "PhD in titanium. Former technical leader at Carpenter Additive and LPW Technology.",
     },
     {
       name: "Claudia Weeks",
-      role: tr("Director", "Geschäftsführerin"),
+      role: "Director",
       image: claudiaImg,
-      description: tr(
-        "Claudia leads brand, stakeholder engagement and partnerships at NCHG, connecting customers, partners and industry bodies across UK advanced manufacturing.",
-        "Claudia verantwortet Marke, Stakeholder-Beziehungen und Partnerschaften bei NCHG und vernetzt Kunden, Partner und Branchenverbände in der britischen fortschrittlichen Fertigung."),
+      description: "Claudia leads brand, stakeholder engagement and partnerships at NCHG, connecting customers, partners and industry bodies across UK advanced manufacturing.",
     },
     {
       name: "Jemma Carpenter",
-      role: tr("Business Development Manager", "Business Development Managerin"),
+      role: "Business Development Manager",
       image: "/leadership/jemma-carpenter.webp",
-      description: tr(
-        "Jemma brings seven years of commercial additive manufacturing experience from Carpenter Additive, with direct relationships across the UK titanium AM customer base. She leads NCHG's sales strategy, market research, and customer engagement.",
-        "Jemma bringt sieben Jahre kaufmännische Erfahrung in der additiven Fertigung von Carpenter Additive mit und pflegt direkte Beziehungen zum britischen Titan-AM-Kundenstamm. Sie leitet Vertriebsstrategie, Marktforschung und Kundenbetreuung bei NCHG."),
+      description: "Jemma brings seven years of commercial additive manufacturing experience from Carpenter Additive, with direct relationships across the UK titanium AM customer base. She leads NCHG's sales strategy, market research, and customer engagement.",
     },
     {
       name: "Jon Poole",
-      role: tr("Field Engineer", "Außendienstingenieur"),
+      role: "Field Engineer",
       image: "/leadership/jon-poole.webp",
-      description: tr(
-        "Metal AM operations experience at AtomikAM. Jon delivers NCHG's surveys and tests on site: gas flow mapping, tensile testing and powder recovery.",
-        "Erfahrung im Metall-AM-Betrieb bei AtomikAM. Jon führt die Vor-Ort-Messungen und -Prüfungen von NCHG durch: Gasstrom-Messung, Zugversuche und Pulverrückgewinnung."),
+      description: "Metal AM operations experience at AtomikAM. Jon delivers NCHG's surveys and tests on site: gas flow mapping, tensile testing and powder recovery.",
     },
     {
       name: "Mark Agent",
-      role: tr("Mechanical Engineer", "Maschinenbauingenieur"),
-      image: "",
-      description: tr(
-        "Designed and built NCHG's gas flow kit. Loughborough University engineering student.",
-        "Hat das Gasstrom-Messsystem von NCHG entwickelt und gebaut. Ingenieurstudent an der Loughborough University."),
+      role: "Mechanical Engineer",
+      image: "/leadership/mark-agent.webp",
+      description: "Designed and built NCHG's gas flow kit. Loughborough University engineering student.",
     },
   ];
 
   const teamStats = [
-    { value: "50+", label: tr("years of combined additive manufacturing experience", "Jahre gemeinsame Erfahrung in der additiven Fertigung") },
-    { value: "40+", label: tr("years in metal powder", "Jahre Erfahrung mit Metallpulver") },
+    { value: "50+", label: "years of combined additive manufacturing experience" },
+    { value: "40+", label: "years in metal powder" },
   ];
 
   const partners = [
@@ -133,9 +119,9 @@ const About = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Leadership Team */}
         <div id="team" className="scroll-mt-24 text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-display font-bold text-foreground mb-4">{tr("The team", "Das Team")}</h2>
+          <h2 className="text-3xl sm:text-4xl font-display font-bold text-foreground mb-4">{"The team"}</h2>
           <p className="text-xl text-foreground/90 max-w-3xl mx-auto mb-8 leading-relaxed">
-            {tr("Decades of metal AM and powder experience, plus engineers who build and deliver the kit.", "Jahrzehntelange Erfahrung mit Metall-AM und Pulver, dazu Ingenieure, die das Messsystem bauen und einsetzen.")}
+            {"Decades of metal AM and powder experience, plus engineers who build and deliver the kit."}
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center gap-6 sm:gap-16 mb-12">
@@ -155,7 +141,7 @@ const About = () => {
                     {person.image && <AvatarImage
                       src={person.image}
                       alt={`${person.name}, ${person.role} at NCHG Limited`}
-                      className={`object-cover grayscale ${person.name === "Jon Poole" ? "object-[50%_15%] scale-[1.45] origin-[50%_22%]" : person.name === "Nick Weeks" ? "scale-[1.35] origin-[50%_8%]" : person.name === "Jemma Carpenter" ? "object-[50%_0%] scale-[1.5] origin-[38%_12%]" : ""}`}
+                      className={`object-cover grayscale ${person.name === "Jon Poole" ? "object-[50%_15%] scale-[1.45] origin-[50%_22%]" : person.name === "Nick Weeks" ? "scale-[1.35] origin-[50%_8%]" : person.name === "Jemma Carpenter" ? "object-[50%_0%] scale-[1.5] origin-[38%_12%]" : person.name === "Dr Joseph Oluleke" ? "scale-[1.6] origin-[54%_12%]" : person.name === "Mark Agent" ? "scale-[1.15] origin-[50%_35%]" : ""}`}
                       loading="lazy"
                       decoding="async"
                       onError={(e) => {
@@ -183,7 +169,7 @@ const About = () => {
 
         {/* Partners Section */}
         <div className="text-center mb-16">
-          <h3 className="text-2xl font-display font-semibold text-foreground mb-8">{t('about.partners')}</h3>
+          <h3 className="text-2xl font-display font-semibold text-foreground mb-8">{"Trusted Partners"}</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
             {partners.map((partner, index) => (
               <Card key={index} className="hover-lift bg-card/60 backdrop-blur-sm border-primary/10 p-4 flex items-center justify-center min-h-[120px]">
@@ -206,7 +192,7 @@ const About = () => {
 
         {/* Customers Section */}
         <div className="text-center">
-          <h3 className="text-2xl font-display font-semibold text-foreground mb-8">{t('about.customers')}</h3>
+          <h3 className="text-2xl font-display font-semibold text-foreground mb-8">{"Valued Customers"}</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
             {customers.map((customer, index) => (
               <Card key={index} className="hover-lift bg-card/60 backdrop-blur-sm border-primary/10 p-4 flex items-center justify-center min-h-[120px]">
