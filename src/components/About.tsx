@@ -29,9 +29,9 @@ const About = () => {
     },
     {
       name: "Dr Joseph Oluleke",
-      role: "Advisor",
+      role: "Technical Expert",
       image: "/leadership/joseph-oluleke.webp",
-      description: "PhD in titanium. Former technical leader at Carpenter Additive and LPW Technology.",
+      description: "Chartered Engineer and materials scientist with a PhD in titanium and over a decade in advanced materials and additive manufacturing. Joseph was a technical leader at Carpenter Additive and LPW Technology, and founded Rotideb, which turns underused titanium into high-value material for aerospace and advanced manufacturing.",
     },
     {
       name: "Claudia Weeks",
@@ -141,7 +141,7 @@ const About = () => {
                     {person.image && <AvatarImage
                       src={person.image}
                       alt={`${person.name}, ${person.role} at NCHG Limited`}
-                      className={`object-cover grayscale ${person.name === "Jon Poole" ? "object-[50%_15%] scale-[1.45] origin-[50%_22%]" : person.name === "Nick Weeks" ? "scale-[1.35] origin-[50%_8%]" : person.name === "Jemma Carpenter" ? "object-[50%_0%] scale-[1.5] origin-[38%_12%]" : person.name === "Dr Joseph Oluleke" ? "scale-[1.6] origin-[54%_12%]" : person.name === "Mark Agent" ? "scale-[1.15] origin-[50%_35%]" : ""}`}
+                      className={`object-cover grayscale ${person.name === "Jon Poole" ? "object-[50%_15%] scale-[1.45] origin-[50%_22%]" : person.name === "Nick Weeks" ? "scale-[1.35] origin-[50%_8%]" : person.name === "Jemma Carpenter" ? "object-[50%_0%] scale-[1.5] origin-[38%_12%]" : person.name === "Mark Agent" ? "scale-[1.15] origin-[50%_35%]" : ""}`}
                       loading="lazy"
                       decoding="async"
                       onError={(e) => {
