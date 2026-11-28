@@ -2,6 +2,8 @@
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # IONOS needs an explicit base, or the rewrite below loops and returns a 500.
+  RewriteBase /
 
   # Always use HTTPS
   RewriteCond %{HTTPS} !=on
@@ -9,9 +11,10 @@
 
   # Single-page app: serve index.html for any path that isn't a real file
   # or folder, so /contact, /privacy-policy etc. work when opened directly.
+  RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
+  RewriteRule . /index.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>
