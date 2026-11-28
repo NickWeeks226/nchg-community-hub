@@ -120,20 +120,6 @@ const Footer = () => {
                 );
               })}
             </div>
-            
-            <div className="mt-6">
-              <h4 className="font-medium mb-3">{t('footer.stayUpdated')}</h4>
-              <div className="flex space-x-2">
-                <input 
-                  type="email" 
-                  placeholder={t('footer.emailPlaceholder')}
-                  className="flex-1 px-3 py-2 bg-primary-foreground/10 border border-primary-foreground/20 rounded-md text-primary-foreground placeholder:text-primary-foreground/60 text-sm"
-                />
-                <Button variant="accent" size="sm">
-                  {t('footer.subscribe')}
-                </Button>
-              </div>
-            </div>
           </div>
         </div>
 
