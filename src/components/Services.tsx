@@ -1,127 +1,147 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { CheckCircle2, Recycle, Beaker, ArrowRight } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { SlidersHorizontal, HeartPulse, SearchCheck, Wind, Ruler, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
-
-const getPillars = (tr: (en: string, de: string) => string) => [
-  {
-    icon: CheckCircle2,
-    title: tr("Qualify", "Qualifizieren"),
-    tagline: tr("Adopt wider-spec feedstock", "Feedstock mit breiterer Spezifikation einsetzen"),
-    description:
-      tr("A gas flow assessment (reviewed with the National Physical Laboratory and Fraunhofer ILT) plus on-site mechanical testing — using a portable rig, not a 2–3 week external test house — qualifies wider particle size distribution feedstock in 4–8 weeks instead of 6–12 months.", "Eine Gasstrombewertung (geprüft mit dem National Physical Laboratory und Fraunhofer ILT) plus mechanische Prüfung vor Ort – mit einem mobilen Prüfstand statt eines externen Prüflabors mit 2–3 Wochen Vorlauf – qualifiziert Feedstock mit breiterer Partikelgrößenverteilung in 4–8 Wochen statt 6–12 Monaten."),
-    points: [
-      tr("Gas flow assessment reviewed with NPL and Fraunhofer ILT", "Gasstrombewertung, geprüft mit NPL und Fraunhofer ILT"),
-      tr("Portable on-site mechanical testing rig", "Mobiler Prüfstand für mechanische Tests vor Ort"),
-      tr("4–8 weeks vs 6–12 months to qualify", "Qualifizierung in 4–8 Wochen statt 6–12 Monaten"),
-      tr("Up to 26% lower feedstock cost", "Bis zu 26% niedrigere Feedstock-Kosten"),
-    ],
-    badge: tr("Up to 26% lower feedstock cost", "Bis zu 26% niedrigere Feedstock-Kosten"),
-  },
-  {
-    icon: Beaker,
-    title: tr("Recover", "Rückgewinnen"),
-    tagline: tr("Reclaim sieve-rejected powder", "Ausgesiebtes Pulver zurückgewinnen"),
-    description:
-      tr("The same qualification technique, applied to powder your standard sieving process is currently discarding as waste. At Atherton Bikes, 500–600 kg of sieve-rejected material was assessed and 50% confirmed recoverable.", "Dasselbe Qualifizierungsverfahren, angewandt auf Pulver, das Ihr Standard-Siebprozess derzeit als Abfall aussortiert. Bei Atherton Bikes wurden 500–600 kg ausgesiebtes Material bewertet und 50% als rückgewinnbar bestätigt."),
-    points: [
-      tr("On-site assessment of sieve-rejected material", "Vor-Ort-Bewertung von ausgesiebtem Material"),
-      tr("Coupons built and mechanically tested in the machine", "Probekörper in der Maschine gebaut und mechanisch geprüft"),
-      tr("£39,000 net customer value at Atherton Bikes", "£39.000 Netto-Kundennutzen bei Atherton Bikes"),
-      tr("4.8 tonnes CO₂ avoided at Atherton Bikes", "4,8 Tonnen CO₂ bei Atherton Bikes vermieden"),
-    ],
-    badge: tr("£39,000 net value at Atherton Bikes", "£39.000 Nettonutzen bei Atherton Bikes"),
-  },
-  {
-    icon: Recycle,
-    title: tr("Recycle", "Recyceln"),
-    tagline: tr("Highest-value routing for your scrap", "Höchster Erlös für Ihren Schrott"),
-    description:
-      tr("NCHG uses its market relationships to route your end-of-life titanium scrap to whichever recycler pays the best value for it, rather than it going to low-value disposal.", "NCHG nutzt seine Marktbeziehungen, um Ihren Titanschrott am Lebensende an den Recycler zu vermitteln, der den besten Preis zahlt – statt ihn minderwertig zu entsorgen."),
-    points: [
-      tr("Live scrap brokering service", "Aktiver Schrottvermittlungsservice"),
-      tr("Access to NCHG's recycler network", "Zugang zum Recycler-Netzwerk von NCHG"),
-      tr("Best-value route for end-of-life titanium", "Bester Verwertungsweg für Alt-Titan"),
-      tr("Value returned to you, not lost to disposal", "Der Wert fließt an Sie zurück, statt bei der Entsorgung verloren zu gehen"),
-    ],
-    badge: tr("Best-value route for end-of-life titanium", "Bester Verwertungsweg für Alt-Titan"),
-  },
-];
+import { getPowderServices, getScrapLine } from "@/data/products";
 
 const Services = () => {
   const { tr } = useLanguage();
-  const pillars = getPillars(tr);
+
+  const devices = [
+    {
+      icon: Wind,
+      title: tr("Multi-point gas flow sensor", "Mehrpunkt-Gasstromsensor"),
+      text: tr(
+        "A calibrated sensor array that works inside the sealed machine and maps gas flow across the build plate.",
+        "Ein kalibriertes Sensorfeld, das in der geschlossenen Maschine arbeitet und den Gasstrom über der Bauplattform abbildet.",
+      ),
+    },
+    {
+      icon: Ruler,
+      title: tr("On-site tensile testing", "Zugprüfung vor Ort"),
+      text: tr(
+        "A validated method for testing tensile coupons on your site, so you don't wait weeks for a test house.",
+        "Ein validiertes Verfahren für Zugproben direkt bei Ihnen, ohne wochenlanges Warten auf ein Prüflabor.",
+      ),
+    },
+  ];
+
+  const uses = [
+    {
+      n: "01",
+      icon: SlidersHorizontal,
+      title: tr("Optimise with confidence", "Mit Sicherheit optimieren"),
+      text: tr(
+        "Changing powder, layer thickness or process parameters? We measure before and after, on your machine, to prove equivalence.",
+        "Sie ändern Pulver, Schichtdicke oder Prozessparameter? Wir messen vorher und nachher an Ihrer Maschine und weisen die Gleichwertigkeit nach.",
+      ),
+    },
+    {
+      n: "02",
+      icon: HeartPulse,
+      title: tr("Check machine health", "Maschinenzustand prüfen"),
+      text: tr(
+        "Regular checks after maintenance or a filter change, tracked over time, so drift is caught before parts fail.",
+        "Regelmäßige Prüfungen nach Wartung oder Filterwechsel, über die Zeit verfolgt, damit Abweichungen erkannt werden, bevor Bauteile versagen.",
+      ),
+    },
+    {
+      n: "03",
+      icon: SearchCheck,
+      title: tr("Find the root cause", "Die Ursache finden"),
+      text: tr(
+        "When builds fail, a flow map and tensile results from the same machine show whether the machine, the material or the process is at fault.",
+        "Wenn Baujobs fehlschlagen, zeigen Gasstromkarte und Zugversuche aus derselben Maschine, ob Maschine, Material oder Prozess die Ursache ist.",
+      ),
+    },
+  ];
+
+  const powderServices = getPowderServices(tr);
+
   return (
     <section id="services" className="scroll-mt-16 py-20 surface-gradient">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+        <div className="mb-12 max-w-3xl">
+          <p className="text-sm uppercase tracking-[0.2em] text-primary mb-3">{tr("Measurement", "Messung")}</p>
           <h2 className="text-3xl sm:text-4xl font-display font-bold text-foreground mb-4">
-            {tr("What We Do", "Leistungen")}
+            {tr("We measure inside metal 3D printers", "Wir messen in Metall-3D-Druckern")}
           </h2>
-          <p className="text-xl text-foreground/90 max-w-3xl mx-auto mb-4">
-            {tr("One shared technique. Two outcomes for your feedstock, plus a live service for your scrap.", "Ein gemeinsames Verfahren. Zwei Ergebnisse für Ihren Feedstock – plus ein aktiver Service für Ihren Schrott.")}
-          </p>
-          <p className="text-lg text-foreground/80 max-w-4xl mx-auto">
-            {tr("Gas flow assessment plus on-site mechanical testing lets us qualify wider-spec feedstock or recover sieve-rejected powder in weeks, not months. Separately, we broker your end-of-life titanium scrap to the highest-value recycler in our network.", "Mit Gasstrombewertung und mechanischer Prüfung vor Ort qualifizieren wir Feedstock mit breiterer Spezifikation oder gewinnen ausgesiebtes Pulver in Wochen statt Monaten zurück. Zusätzlich vermitteln wir Ihren Titanschrott an den Recycler mit dem höchsten Erlös in unserem Netzwerk.")}
+          <p className="text-lg text-foreground/80 leading-relaxed">
+            {tr(
+              "When a build fails or a process changes, it is hard to tell whether the machine, the material or the process is responsible. We measure on your machine, independently of the machine maker, and deliver results in under a week rather than 8 to 12 weeks.",
+              "Wenn ein Baujob fehlschlägt oder sich ein Prozess ändert, ist schwer zu sagen, ob Maschine, Material oder Prozess verantwortlich sind. Wir messen an Ihrer Maschine, unabhängig vom Maschinenhersteller, und liefern Ergebnisse in weniger als einer Woche statt in 8 bis 12 Wochen.",
+            )}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-          {pillars.map((p) => {
-            const Icon = p.icon;
+        <div className="grid md:grid-cols-2 gap-6 mb-12">
+          {devices.map((d) => {
+            const Icon = d.icon;
             return (
-              <Card key={p.title} className="group hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 bg-card border-border h-full flex flex-col">
-                <CardHeader className="text-center pb-4">
-                  <div className="w-16 h-16 bg-gradient-primary rounded-xl flex items-center justify-center mb-6 mx-auto group-hover:scale-105 transition-transform duration-300">
-                    <Icon className="w-8 h-8 text-primary-foreground" />
+              <div key={d.title} className="flex gap-4 items-start">
+                <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center shrink-0">
+                  <Icon className="w-6 h-6 text-primary-foreground" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-display text-foreground mb-1">{d.title}</h3>
+                  <p className="text-foreground/75 leading-relaxed">{d.text}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+          {uses.map((u) => {
+            const Icon = u.icon;
+            return (
+              <Card key={u.n} className="bg-card border-border h-full hover:shadow-elegant transition-shadow">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-3xl font-display text-primary/40">{u.n}</span>
+                    <Icon className="w-6 h-6 text-primary" />
                   </div>
-                  <CardTitle className="text-2xl font-display font-bold text-foreground mb-3 uppercase tracking-wide">
-                    {p.title}
-                  </CardTitle>
-                  <div className="text-base font-medium text-primary mb-3">{p.tagline}</div>
-                  <CardDescription className="text-sm text-foreground/80 leading-relaxed">
-                    {p.description}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="flex-1 flex flex-col justify-between p-6 pt-0">
-                  <ul className="space-y-2 mb-6">
-                    {p.points.map((s) => (
-                      <li key={s} className="flex items-start space-x-3 text-sm text-foreground">
-                        <div className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0 mt-2"></div>
-                        <span className="leading-relaxed">{s}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mb-6">
-                    <Badge variant="secondary" className="w-full flex items-center justify-center text-center p-3 text-xs font-bold bg-gradient-primary text-primary-foreground rounded-full">
-                      {p.badge}
-                    </Badge>
-                  </div>
-                  <Button asChild variant="outline" className="w-full group mt-auto">
-                    <Link to="/contact">
-                      {tr("Book a free assessment", "Kostenlose Bewertung buchen")}
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </Button>
+                  <h3 className="text-xl font-display text-foreground mb-2">{u.title}</h3>
+                  <p className="text-foreground/75 leading-relaxed">{u.text}</p>
                 </CardContent>
               </Card>
             );
           })}
         </div>
 
-        <div className="text-center">
-          <h3 className="text-2xl font-display font-semibold text-foreground mb-4">
-            {tr("Not sure which service fits?", "Nicht sicher, welche Leistung passt?")}
-          </h3>
-          <p className="text-foreground/80 mb-6 max-w-2xl mx-auto">
-            {tr("Book a free Ti64 feedstock assessment and we'll show you where the savings are — in your feedstock spec, your sieve waste, or your scrap.", "Buchen Sie eine kostenlose Ti64-Feedstock-Bewertung und wir zeigen Ihnen, wo die Einsparungen liegen – in Ihrer Feedstock-Spezifikation, Ihrem Siebabfall oder Ihrem Schrott.")}
+        <div className="border-l-4 border-primary bg-card p-6 rounded-r-lg mb-16">
+          <h3 className="text-lg font-display text-foreground mb-1">{tr("Independent of the machine maker", "Unabhängig vom Maschinenhersteller")}</h3>
+          <p className="text-foreground/75 leading-relaxed">
+            {tr(
+              "Today the machine maker usually checks its own machine. We give you your own evidence, on any brand. You own the data, so you can challenge decisions and build lasting fixes.",
+              "Heute prüft meist der Hersteller seine eigene Maschine. Wir liefern Ihnen eigene Messdaten, für jede Marke. Die Daten gehören Ihnen, damit Sie Entscheidungen hinterfragen und dauerhafte Lösungen schaffen können.",
+            )}
           </p>
-          <Button asChild variant="hero" size="lg">
-            <Link to="/contact">{tr("Book a free feedstock assessment", "Kostenlose Feedstock-Bewertung buchen")}</Link>
-          </Button>
         </div>
+
+        <div className="mb-8 max-w-3xl">
+          <p className="text-sm uppercase tracking-[0.2em] text-primary mb-3">{tr("Powder services", "Pulver-Services")}</p>
+          <h3 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
+            {tr("Getting powder qualified, recovered and optimised", "Pulver qualifizieren, zurückgewinnen und optimieren")}
+          </h3>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 mb-6">
+          {powderServices.map((s) => (
+            <div key={s.title} className="border-t border-primary/30 pt-4">
+              <h4 className="font-display text-lg text-foreground mb-1">{s.title}</h4>
+              <p className="text-sm text-foreground/75 leading-relaxed">{s.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-sm text-foreground/70 mb-10">{getScrapLine(tr)}</p>
+
+        <Button asChild variant="default" size="lg" className="group">
+          <Link to="/contact">
+            {tr("Talk to us about your machines", "Sprechen Sie mit uns über Ihre Maschinen")}
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </Button>
       </div>
     </section>
   );

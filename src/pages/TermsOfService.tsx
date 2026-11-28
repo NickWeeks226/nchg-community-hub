@@ -36,10 +36,9 @@ const TermsOfService = () => {
                 powder lifecycle solutions for additive manufacturing. Our services include:
               </p>
               <ul className="list-disc pl-6 space-y-2 mt-4">
-                <li>Ti64 powder lifecycle management and optimisation</li>
-                <li>Digital intelligence tools for AM operational excellence (including Uptimo software)</li>
-                <li>The Ti64 marketplace platform for powder trading and reconditioning services</li>
-                <li>Ti64 mechanical properties database development</li>
+                <li>Supply of Ti-6Al-4V powder for additive manufacturing</li>
+                <li>Gas flow measurement and on-site mechanical testing for metal additive manufacturing machines</li>
+                <li>Feedstock validation, sieve loss recovery, consignment stocking and related powder services</li>
               </ul>
             </section>
 
@@ -47,10 +46,8 @@ const TermsOfService = () => {
               <h2 className="text-2xl font-semibold mb-4">2. Website Usage Rules</h2>
               <p>When using the Site, you agree to:</p>
               <ul className="list-disc pl-6 space-y-2 mt-4">
-                <li>Provide accurate, current, and complete information when submitting forms or creating accounts</li>
-                <li>Maintain the security of your account credentials (if applicable)</li>
                 <li>Not use the Site for any unlawful purpose or in any way that violates these Terms</li>
-                <li>Not attempt to gain unauthorised access to any part of the Site, other accounts, or systems</li>
+                <li>Not attempt to gain unauthorised access to any part of the Site or its systems</li>
                 <li>Not transmit any viruses, malware, or other malicious code</li>
                 <li>Not interfere with or disrupt the Site or servers connected to the Site</li>
                 <li>Not use automated systems (bots, scrapers, etc.) without our prior written consent</li>

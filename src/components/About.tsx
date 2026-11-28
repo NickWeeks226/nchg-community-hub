@@ -25,11 +25,19 @@ const About = () => {
   const leadership = [
     {
       name: "Nick Weeks",
-      role: tr("Founder / Director", "Gründer / Geschäftsführer"),
+      role: tr("Founder and Managing Director", "Gründer und Geschäftsführer"),
       image: nickImg,
       description: tr(
-        "Nick brings 20+ years in titanium AM supply chains, including senior roles at Rolls-Royce, LPW Technology and Carpenter Additive. He leads NCHG's technical direction and industry partnerships.",
-        "Nick bringt über 20 Jahre Erfahrung in Titan-AM-Lieferketten mit, unter anderem in leitenden Positionen bei Rolls-Royce, LPW Technology und Carpenter Additive. Er verantwortet die technische Ausrichtung und die Industriepartnerschaften von NCHG."),
+        "20 years in aerospace and metal AM: 11 years at Rolls-Royce, technical director at LPW Technology, site director at Carpenter Additive and COO at Wayland Additive.",
+        "20 Jahre in Luft- und Raumfahrt und metallischer AM: 11 Jahre bei Rolls-Royce, Technischer Direktor bei LPW Technology, Standortleiter bei Carpenter Additive und COO bei Wayland Additive."),
+    },
+    {
+      name: "Dr Joseph Oluleke",
+      role: tr("Advisor", "Berater"),
+      image: "",
+      description: tr(
+        "PhD in titanium. Former technical leader at Carpenter Additive and LPW Technology.",
+        "Promotion im Bereich Titan. Ehemaliger technischer Leiter bei Carpenter Additive und LPW Technology."),
     },
     {
       name: "Claudia Weeks",
@@ -52,9 +60,22 @@ const About = () => {
       role: tr("Field Engineer", "Außendienstingenieur"),
       image: "/leadership/jon-poole.webp",
       description: tr(
-        "Jon brings hands-on LPBF operational experience from AtomikAM, covering powder handling, machine operation, and build execution. He leads NCHG's on-site service delivery — the gas flow assessments, mechanical testing and recovery engagements that qualify and recover customer feedstock.",
-        "Jon bringt praktische LPBF-Erfahrung von AtomikAM mit – von der Pulverhandhabung über den Maschinenbetrieb bis zur Bauausführung. Er leitet die Vor-Ort-Leistungen von NCHG: Gasstrombewertungen, mechanische Prüfungen und Rückgewinnungsprojekte, mit denen Kunden-Feedstock qualifiziert und zurückgewonnen wird."),
+        "Metal AM operations experience at AtomikAM. Jon delivers NCHG's surveys and tests on site: gas flow mapping, tensile testing and powder recovery.",
+        "Erfahrung im Metall-AM-Betrieb bei AtomikAM. Jon führt die Vor-Ort-Messungen und -Prüfungen von NCHG durch: Gasstrom-Messung, Zugversuche und Pulverrückgewinnung."),
     },
+    {
+      name: "Mark Agent",
+      role: tr("Mechanical Engineer", "Maschinenbauingenieur"),
+      image: "",
+      description: tr(
+        "Designed and built NCHG's gas flow kit. Loughborough University engineering student.",
+        "Hat das Gasstrom-Messsystem von NCHG entwickelt und gebaut. Ingenieurstudent an der Loughborough University."),
+    },
+  ];
+
+  const teamStats = [
+    { value: "50+", label: tr("years of combined additive manufacturing experience", "Jahre gemeinsame Erfahrung in der additiven Fertigung") },
+    { value: "40+", label: tr("years in metal powder", "Jahre Erfahrung mit Metallpulver") },
   ];
 
   const partners = [
@@ -113,17 +134,26 @@ const About = () => {
         {/* Leadership Team */}
         <div id="team" className="scroll-mt-24 text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-display font-bold text-foreground mb-4">{tr("The team", "Das Team")}</h2>
-          <p className="text-xl text-foreground/90 max-w-3xl mx-auto mb-12 leading-relaxed">
-            {tr("A UK team combining decades of titanium AM supply chain experience with hands-on LPBF machine expertise.", "Ein britisches Team, das jahrzehntelange Erfahrung in Titan-AM-Lieferketten mit praktischer LPBF-Maschinenkompetenz verbindet.")}
+          <p className="text-xl text-foreground/90 max-w-3xl mx-auto mb-8 leading-relaxed">
+            {tr("Decades of metal AM and powder experience, plus engineers who build and deliver the kit.", "Jahrzehntelange Erfahrung mit Metall-AM und Pulver, dazu Ingenieure, die das Messsystem bauen und einsetzen.")}
           </p>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+          <div className="flex flex-col sm:flex-row justify-center gap-6 sm:gap-16 mb-12">
+            {teamStats.map((s) => (
+              <div key={s.value}>
+                <div className="text-4xl font-display text-primary">{s.value}</div>
+                <div className="text-sm text-muted-foreground max-w-[14rem] mx-auto">{s.label}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {leadership.map((person) => (
               <Card key={person.name} className="hover-lift bg-card/80 backdrop-blur-sm border-primary/20">
                 <CardHeader className="text-center pb-4">
                   <Avatar className="w-32 h-32 mx-auto mb-4 ring-4 ring-primary/20">
-                    <AvatarImage 
-                      src={person.image} 
+                    {person.image && <AvatarImage
+                      src={person.image}
                       alt={`${person.name}, ${person.role} at NCHG Limited`}
                       className={`object-cover grayscale ${person.name === "Jon Poole" ? "object-[50%_15%] scale-[1.45] origin-[50%_22%]" : person.name === "Nick Weeks" ? "scale-[1.35] origin-[50%_8%]" : person.name === "Jemma Carpenter" ? "object-[50%_0%] scale-[1.5] origin-[38%_12%]" : ""}`}
                       loading="lazy"
@@ -133,9 +163,9 @@ const About = () => {
                         console.warn(`Leadership image failed to load for ${person.name}:`, img.src);
                         img.onerror = null; img.src = person.name === "Claudia Weeks" ? "/leadership/claudia.svg" : "/placeholder.svg";
                       }}
-                    />
-                    <AvatarFallback className="text-2xl font-semibold bg-gradient-primary text-primary-foreground">
-                      {person.name.charAt(0)}
+                    />}
+                    <AvatarFallback className="text-3xl font-display bg-gradient-primary text-primary-foreground">
+                      {person.name.replace(/^Dr /, "").split(" ").map((w) => w[0]).join("")}
                     </AvatarFallback>
                   </Avatar>
                   <CardTitle className="text-2xl mb-1">{person.name}</CardTitle>

@@ -10,17 +10,19 @@ const Footer = () => {
   
   const quickLinks = [
     { label: tr("Home", "Startseite"), href: "/" },
-    { label: tr("What We Do", "Leistungen"), href: "/#services" },
-    { label: tr("Case Study", "Fallstudie"), href: "/#case-study" },
+    { label: tr("Products", "Produkte"), href: "/products" },
+    { label: tr("Measurement", "Messung"), href: "/#services" },
+    { label: tr("Results", "Ergebnisse"), href: "/#case-study" },
     { label: "Team", href: "/#team" },
     { label: tr("Contact", "Kontakt"), href: "/contact" },
   ];
 
   const services = [
-    { label: tr("Qualify — wider-spec feedstock", "Qualifizieren – Feedstock mit breiterer Spezifikation"), href: "/#services" },
-    { label: tr("Recover — sieve-rejected powder", "Rückgewinnen – ausgesiebtes Pulver"), href: "/#services" },
-    { label: tr("Recycle — highest-value scrap routing", "Recyceln – Schrottverwertung zum besten Preis"), href: "/#services" },
-    { label: tr("Book a free feedstock assessment", "Kostenlose Feedstock-Bewertung buchen"), href: "/contact" },
+    { label: tr("Ti-6Al-4V powder: Grade 5 and Grade 23", "Ti-6Al-4V-Pulver: Grade 5 und Grade 23"), href: "/products" },
+    { label: tr("Grade 23 Pro and Grade 5 Pro", "Grade 23 Pro und Grade 5 Pro"), href: "/products#grade-23-pro" },
+    { label: tr("In-machine gas flow measurement", "Gasstrom-Messung in der Maschine"), href: "/#services" },
+    { label: tr("Feedstock validation and powder recovery", "Feedstock-Validierung und Pulverrückgewinnung"), href: "/products" },
+    { label: tr("Consignment stocking", "Konsignationslager"), href: "/products" },
   ];
 
   const contact = [

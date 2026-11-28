@@ -13,8 +13,9 @@ const Header = () => {
 
   const navItems = [
     { label: tr("Home", "Startseite"), href: "/" },
-    { label: tr("What We Do", "Leistungen"), href: "/#services" },
-    { label: tr("Case Study", "Fallstudie"), href: "/#case-study" },
+    { label: tr("Products", "Produkte"), href: "/products" },
+    { label: tr("Measurement", "Messung"), href: "/#services" },
+    { label: tr("Results", "Ergebnisse"), href: "/#case-study" },
     { label: tr("Team", "Team"), href: "/#team" },
     { label: tr("Contact", "Kontakt"), href: "/contact" },
   ];

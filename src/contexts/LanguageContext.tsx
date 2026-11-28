@@ -85,7 +85,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'about.nick.bio': 'Nick is a seasoned expert in additive manufacturing with extensive experience leading high-growth companies. As a former COO and director, he combines deep technical knowledge with strategic vision, driving innovation and forging strong industry partnerships. Nick\'s extensive network and leadership empower NCHG to deliver cutting-edge titanium solutions that advance sustainable manufacturing in the UK.',
     
     // Footer
-    'footer.description': 'Leading provider of sustainable titanium solutions for additive manufacturing. Securing UK supply chains with eco-friendly Ti64 powder lifecycle solutions.',
+    'footer.description': 'Qualified Ti-6Al-4V powder for LPBF and EBM from a resilient British supply chain, and independent measurement inside metal 3D printers.',
     'footer.quickLinks': 'Quick Links',
     'footer.services': 'Our Services',
     'footer.contact': 'Contact Us',
@@ -283,7 +283,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'about.nick.bio': 'Nick ist ein erfahrener Experte in der additiven Fertigung mit umfangreicher Erfahrung in der Führung von wachstumsstarken Unternehmen. Als ehemaliger COO und Direktor kombiniert er tiefes technisches Wissen mit strategischer Vision, treibt Innovation voran und schmiedet starke Industriepartnerschaften. Nicks umfangreiches Netzwerk und Führung befähigen NCHG, zukunftsweisende Titanium-Lösungen zu liefern, die nachhaltige Fertigung in Großbritannien vorantreiben.',
     
     // Footer
-    'footer.description': 'Führender Anbieter nachhaltiger Titanium-Lösungen für additive Fertigung. Sicherung britischer Lieferketten mit umweltfreundlichen Ti64-Pulver-Lebenszyklus-Lösungen.',
+    'footer.description': 'Qualifiziertes Ti-6Al-4V-Pulver für LPBF und EBM aus einer resilienten britischen Lieferkette und unabhängige Messungen in Metall-3D-Druckern.',
     'footer.quickLinks': 'Schnellzugriff',
     'footer.services': 'Unsere Dienstleistungen',
     'footer.contact': 'Kontaktieren Sie uns',
