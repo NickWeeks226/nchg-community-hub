@@ -7,7 +7,7 @@ const CookiesPolicy = () => {
       <Helmet>
         <title>Cookies Policy | NCHG Limited</title>
         <meta name="description" content="Cookies Policy for NCHG Limited. Learn about the cookies we use and how to manage your cookie preferences." />
-        <link rel="canonical" href="/cookies-policy" />
+        <link rel="canonical" href="https://nchg.co.uk/cookies-policy" />
       </Helmet>
       
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-24 max-w-4xl">

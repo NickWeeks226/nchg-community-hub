@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Phone, MapPin } from "lucide-react";
-import contactHero from "@/assets/contact-hero.jpg";
+import contactHero from "@/assets/contact-hero.webp";
 import { useLanguage } from "@/contexts/LanguageContext";
 const Contact = () => {
   const { t } = useLanguage();
@@ -12,6 +12,7 @@ const Contact = () => {
         <title>Contact NCHG - Titanium & Ti64 Solutions Experts | UK</title>
         <meta name="description" content="Contact NCHG for sustainable titanium solutions, Ti64 powder optimisation and additive manufacturing intelligence. Get in touch today." />
         <meta name="keywords" content="contact NCHG, titanium solutions, Ti64 powder, additive manufacturing, UK" />
+        <link rel="canonical" href="https://nchg.co.uk/contact" />
       </Helmet>
       
       <main className="pt-16">

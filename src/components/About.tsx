@@ -2,9 +2,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-// Leadership photos from uploads
-const claudiaImg = "/leadership/claudia.JPG";
-const nickImg = "/leadership/nick-weeks-founder-nchg-white.jpg";
+// Leadership photos (480px WebP; shown in a 128px circle)
+const claudiaImg = "/leadership/claudia-weeks.webp";
+const nickImg = "/leadership/nick-weeks.webp";
 // Partner logos
 const nplLogo = "/partners/npl.png";
 const powderloopLogo = "/partners/powderloop.png";
@@ -42,7 +42,7 @@ const About = () => {
     {
       name: "Jemma Carpenter",
       role: tr("Business Development Manager", "Business Development Managerin"),
-      image: "/leadership/jemma-carpenter-business-development-nchg.jpg",
+      image: "/leadership/jemma-carpenter.webp",
       description: tr(
         "Jemma brings seven years of commercial additive manufacturing experience from Carpenter Additive, with direct relationships across the UK titanium AM customer base. She leads NCHG's sales strategy, market research, and customer engagement.",
         "Jemma bringt sieben Jahre kaufmännische Erfahrung in der additiven Fertigung von Carpenter Additive mit und pflegt direkte Beziehungen zum britischen Titan-AM-Kundenstamm. Sie leitet Vertriebsstrategie, Marktforschung und Kundenbetreuung bei NCHG."),
@@ -50,7 +50,7 @@ const About = () => {
     {
       name: "Jon Poole",
       role: tr("Field Engineer", "Außendienstingenieur"),
-      image: "/leadership/jon-poole-nchg-plain.jpg",
+      image: "/leadership/jon-poole.webp",
       description: tr(
         "Jon brings hands-on LPBF operational experience from AtomikAM, covering powder handling, machine operation, and build execution. He leads NCHG's on-site service delivery — the gas flow assessments, mechanical testing and recovery engagements that qualify and recover customer feedstock.",
         "Jon bringt praktische LPBF-Erfahrung von AtomikAM mit – von der Pulverhandhabung über den Maschinenbetrieb bis zur Bauausführung. Er leitet die Vor-Ort-Leistungen von NCHG: Gasstrombewertungen, mechanische Prüfungen und Rückgewinnungsprojekte, mit denen Kunden-Feedstock qualifiziert und zurückgewonnen wird."),

@@ -1,5 +1,5 @@
 const logo = "/nchg-logo.png";
-import logoWhite from "@/assets/nchg-logo-white.svg";
+import logoWhite from "@/assets/nchg-logo-white.webp";
 
 interface LogoProps {
   className?: string;

@@ -2,12 +2,13 @@
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # IONOS needs an explicit base, or the rewrite below loops and returns a 500.
+  # IONOS needs an explicit base, or the rewrites below loop and return a 500.
   RewriteBase /
 
-  # Always use HTTPS
+  # One address only: send http:// and www. to https://nchg.co.uk
+  RewriteCond %{HTTP_HOST} ^www\. [NC,OR]
   RewriteCond %{HTTPS} !=on
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  RewriteRule ^ https://nchg.co.uk%{REQUEST_URI} [L,R=301]
 
   # Single-page app: serve index.html for any path that isn't a real file
   # or folder, so /contact, /privacy-policy etc. work when opened directly.
@@ -17,13 +18,42 @@
   RewriteRule . /index.html [L]
 </IfModule>
 
+# Compress text files on the way out (JS, CSS, HTML, SVG, etc.)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+</IfModule>
+
 <IfModule mod_headers.c>
-  # Built JS/CSS/images have content hashes in their names, so cache them for a year.
+  # --- Caching ---
+  # Built JS/CSS/images have content hashes in their names: cache for a year.
   <If "%{REQUEST_URI} =~ m#^/assets/#">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>
-  # Always re-check index.html so new deploys show up straight away.
-  <FilesMatch "^index\.html$">
+  # Other images, fonts and the PDF: cache for 30 days.
+  <ElseIf "%{REQUEST_URI} =~ m#\.(png|jpe?g|webp|svg|ico|woff2?|ttf|pdf)$#i">
+    Header set Cache-Control "public, max-age=2592000"
+  </ElseIf>
+  # Everything else (index.html, ga.js, robots.txt, sitemap.xml): always re-check.
+  <Else>
     Header set Cache-Control "no-cache"
-  </FilesMatch>
+  </Else>
+
+  # --- Security headers ---
+  # Only ever use HTTPS for this domain (1 year).
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Don't let browsers guess file types.
+  Header always set X-Content-Type-Options "nosniff"
+  # Only send the bare domain to other sites when visitors follow links out.
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Don't let other sites embed this one in a frame (clickjacking).
+  Header always set X-Frame-Options "DENY"
+  # Turn off browser features the site doesn't use.
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # Only load code and content from this site and Google Analytics.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 </IfModule>

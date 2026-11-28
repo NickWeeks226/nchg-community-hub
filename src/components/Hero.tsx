@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, PoundSterling, Leaf } from "lucide-react";
-import heroImage from "@/assets/hero-titanium.jpg";
+import heroImage from "@/assets/hero-titanium.webp";
 import { Link } from "react-router-dom";
 
 import { useLanguage } from "@/contexts/LanguageContext";

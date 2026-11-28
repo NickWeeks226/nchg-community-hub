@@ -10,7 +10,7 @@ const TermsOfService = () => {
           name="description" 
           content="Terms of Service for NCHG Limited. Learn about website usage rules, disclaimers, and legal terms governing our titanium powder lifecycle solutions and digital intelligence tools." 
         />
-        <link rel="canonical" href="https://www.nchg.co.uk/terms-of-service" />
+        <link rel="canonical" href="https://nchg.co.uk/terms-of-service" />
       </Helmet>
 
       <div className="min-h-screen bg-background">

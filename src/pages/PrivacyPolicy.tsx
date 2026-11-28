@@ -7,7 +7,7 @@ const PrivacyPolicy = () => {
       <Helmet>
         <title>Privacy Policy | NCHG Limited</title>
         <meta name="description" content="Privacy Policy for NCHG Limited. Learn how we collect, use, and protect your personal data in compliance with GDPR and UK GDPR." />
-        <link rel="canonical" href="/privacy-policy" />
+        <link rel="canonical" href="https://nchg.co.uk/privacy-policy" />
       </Helmet>
       
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-24 max-w-4xl">

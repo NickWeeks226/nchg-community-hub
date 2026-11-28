@@ -79,8 +79,12 @@ jobs:
       - name: Check the live site
         run: |
           sleep 5
-          for path in / /contact /nchg-logo.png; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" "https://www.nchg.co.uk$path")
+          for path in / /contact /nchg-logo.png /ga.js; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://nchg.co.uk$path")
             echo "$path -> $code"
             if [ "$code" != "200" ]; then echo "::error::$path returned $code"; exit 1; fi
           done
+          # www should redirect to the bare domain
+          code=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "https://www.nchg.co.uk/contact")
+          echo "www -> $code"
+          if [ "$code" != "301 https://nchg.co.uk/contact" ]; then echo "::error::www redirect returned $code"; exit 1; fi

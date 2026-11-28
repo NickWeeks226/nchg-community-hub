@@ -1,5 +1,5 @@
-
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
 
 export default {
 	darkMode: ["class"],
@@ -78,9 +78,9 @@ export default {
 				sm: 'calc(var(--radius) - 4px)'
 			},
 		fontFamily: {
-			sans: ['Gill Sans Nova', 'Inter', 'system-ui', 'sans-serif'],
-			display: ['Gill Sans Nova', 'Inter', 'system-ui', 'sans-serif'],
-			light: ['Gill Sans Nova Light', 'Gill Sans Nova', 'Inter', 'sans-serif']
+			sans: ['Gill Sans Nova', 'system-ui', 'sans-serif'],
+			display: ['Gill Sans Nova', 'system-ui', 'sans-serif'],
+			light: ['Gill Sans Nova Light', 'Gill Sans Nova', 'system-ui', 'sans-serif']
 		},
 			fontSize: {
 				'xs': ['0.75rem', { lineHeight: '1rem' }],
@@ -154,5 +154,5 @@ export default {
 			}
 		}
 	},
-	plugins: [require("tailwindcss-animate")],
+	plugins: [animate],
 } satisfies Config;

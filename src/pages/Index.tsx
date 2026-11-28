@@ -18,7 +18,7 @@ const Index = () => {
           content="NCHG qualifies wider-spec Ti64 feedstock, recovers sieve-rejected powder, and brokers your scrap to the highest-value recycler. Book a free feedstock assessment."
         />
         <meta name="keywords" content="Ti64, titanium powder, LPBF, additive manufacturing, feedstock qualification, powder recovery, titanium scrap recycling, UK aerospace AM" />
-        <link rel="canonical" href="/" />
+        <link rel="canonical" href="https://nchg.co.uk/" />
         <meta property="og:title" content="NCHG — Cut cost and carbon from your Ti64 feedstock" />
         <meta property="og:description" content="Qualify wider-spec Ti64 feedstock, recover sieve-rejected powder, and route your scrap to the highest-value recycler." />
         <meta property="og:type" content="website" />

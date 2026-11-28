@@ -1,7 +1,7 @@
 /* NCHG Brand Fonts - Gill Sans Nova */
 @font-face {
   font-family: 'Gill Sans Nova';
-  src: url('/fonts/gillsansnova-book.ttf') format('truetype');
+  src: url('/fonts/gillsansnova-book.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
