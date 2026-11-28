@@ -49,7 +49,7 @@ const Hero = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mb-10">
+        <div className="grid md:grid-cols-2 gap-6 max-w-5xl">
           {paths.map((p) => {
             const Icon = p.icon;
             return (
@@ -71,12 +71,6 @@ const Hero = () => {
               </div>
             );
           })}
-        </div>
-
-        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-3 text-foreground font-medium">
-          <span>{"Four decades in metal powder"}</span>
-          <span>{"Up to 26% lower feedstock cost"}</span>
-          <span>{"Co-funded by Innovate UK"}</span>
         </div>
       </div>
     </section>
