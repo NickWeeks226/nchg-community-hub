@@ -1,0 +1,86 @@
+# Builds the site and uploads it to IONOS web hosting over SFTP
+# on every push to main (or when run by hand from the Actions tab).
+#
+# Needs these repository secrets (Settings > Secrets and variables > Actions):
+#   IONOS_SFTP_HOST      e.g. access-5012345678.webspace-host.com
+#   IONOS_SFTP_USER      the SFTP user name
+#   IONOS_SFTP_PASSWORD  the SFTP user's password
+# Optional repository variable (same page, "Variables" tab):
+#   IONOS_REMOTE_DIR     folder on the server that holds the site.
+#                        Defaults to /nchg. Use / if the SFTP user is
+#                        restricted to the nchg folder (recommended).
+
+name: Deploy to IONOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two uploads at once; a newer push waits for the current one.
+concurrency:
+  group: deploy-ionos
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Check the build output
+        run: |
+          test -f dist/index.html
+          test -f dist/.htaccess
+          ls -la dist
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Upload to IONOS
+        env:
+          SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST }}
+          SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
+          REMOTE_DIR: ${{ vars.IONOS_REMOTE_DIR || '/nchg' }}
+        run: |
+          set -euo pipefail
+          for v in SFTP_HOST SFTP_USER LFTP_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::Secret for $v is not set"; exit 1; fi
+          done
+
+          SETTINGS="set cmd:fail-exit yes; set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30"
+
+          # Safety check: only sync into a folder that already holds the site.
+          # This stops a wrong folder setting from deleting other websites.
+          if ! lftp --env-password -u "$SFTP_USER" -e "$SETTINGS; cls -1 '$REMOTE_DIR/index.html'; bye" "sftp://$SFTP_HOST" > /dev/null; then
+            echo "::error::No index.html in '$REMOTE_DIR' on the server. Check IONOS_REMOTE_DIR before deploying."
+            exit 1
+          fi
+
+          # Upload changed files and remove files that are no longer in the build.
+          lftp --env-password -u "$SFTP_USER" -e "$SETTINGS; mirror --reverse --delete --verbose=1 --parallel=4 dist/ '$REMOTE_DIR/'; bye" "sftp://$SFTP_HOST"
+
+      - name: Check the live site
+        run: |
+          sleep 5
+          for path in / /contact /nchg-logo.png; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://www.nchg.co.uk$path")
+            echo "$path -> $code"
+            if [ "$code" != "200" ]; then echo "::error::$path returned $code"; exit 1; fi
+          done
