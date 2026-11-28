@@ -69,8 +69,11 @@ export const getPowderServices = () => [
 export const getScrapLine = () =>
   "Also available: we route your end-of-life titanium scrap to the recycler in our network that pays the best value for it.";
 
+// Gated downloads. The key must match $FILES in public/api/download.php.
 export const downloads = {
-  flyer: "/downloads/NCHG-product-flyer.pdf",
-  proOnePager: "/downloads/NCHG-Grade-23-Pro-one-pager.pdf",
-  amrcReport: "/NCHG-AMRC-Ti64-10-90-report.pdf",
-};
+  flyer: { key: "flyer", label: "Product flyer" },
+  proOnePager: { key: "grade-23-pro", label: "Grade 23 Pro one-pager" },
+  amrcReport: { key: "amrc-report", label: "AMRC Ti64 10–90 µm report" },
+} as const;
+
+export type DownloadItem = (typeof downloads)[keyof typeof downloads];

@@ -41,11 +41,12 @@ const PrivacyPolicy = () => {
 
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold text-foreground">3. Information We Collect</h2>
-            <p>
-              Our website does not have forms, user accounts, or a newsletter sign-up. We collect personal data that you
-              provide to us directly when you contact us by email or telephone, such as your name, email address, phone number,
-              and the content of your message.
-            </p>
+            <p>We collect personal data that you provide to us directly:</p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li><strong>Document downloads:</strong> Before you download a PDF from our website, we ask for your name, work email address and company, and optionally your phone number. We also record which document you downloaded, the time, the page you were on, your IP address and your browser type.</li>
+              <li><strong>Enquiries:</strong> When you contact us by email or telephone, we collect your name, contact details and the content of your message.</li>
+            </ul>
+            <p>Our website does not have user accounts or a newsletter sign-up.</p>
             <p className="mt-4">We also automatically collect:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li><strong>Analytics data:</strong> If you accept analytics cookies, we use Google Analytics 4 (GA4) to understand how visitors use our website. This includes information such as pages visited, time spent on site, device type, and general location data. We also use Google Search Console (GSC), which reports on how our website appears in Google search results.</li>
@@ -58,13 +59,18 @@ const PrivacyPolicy = () => {
             <p>We use your personal data for the following purposes:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>To respond to your enquiries and provide customer support</li>
+              <li>To send you the document you asked for, and to follow up with you about NCHG products and services related to it</li>
               <li>To improve our website and services through analytics (only if you've accepted analytics cookies)</li>
               <li>To comply with legal obligations</li>
               <li>To protect our business and prevent fraud</li>
             </ul>
             <p className="mt-4">
               <strong>Legal basis:</strong> We process your data based on consent (for analytics cookies), contractual necessity
-              (to provide services you've requested), legitimate interests (to respond to your enquiries and keep our website secure), and legal obligations.
+              (to provide services you've requested), legitimate interests (to respond to your enquiries, follow up on document downloads with business contacts, and keep our website secure), and legal obligations.
+            </p>
+            <p>
+              If you do not want us to follow up after a download, tell us at any time by emailing{" "}
+              <a href="mailto:jemma@nchg.co.uk" className="text-primary hover:underline">jemma@nchg.co.uk</a> and we will stop.
             </p>
           </section>
 
@@ -73,6 +79,7 @@ const PrivacyPolicy = () => {
             <p>We retain your personal data only for as long as necessary to fulfil the purposes outlined in this Privacy Policy:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li><strong>Enquiries by email or telephone:</strong> Up to 2 years from the date of your last contact</li>
+              <li><strong>Document download requests:</strong> Up to 2 years from the date of the download, or from our last contact with you if later</li>
               <li><strong>Analytics data:</strong> Retained for 26 months in Google Analytics (standard retention period)</li>
               <li><strong>Legal compliance data:</strong> Retained as required by applicable law</li>
             </ul>
@@ -82,7 +89,7 @@ const PrivacyPolicy = () => {
             <h2 className="text-2xl font-semibold text-foreground">6. Data Sharing</h2>
             <p>We do not sell your personal data. We may share your data with:</p>
             <ul className="list-disc pl-6 space-y-2">
-              <li><strong>Service providers:</strong> Google (for analytics), our web hosting provider, and our email provider, which help us operate our website and business</li>
+              <li><strong>Service providers:</strong> Google (for analytics), our web hosting provider (which stores download requests on its servers), and our email provider, which help us operate our website and business</li>
               <li><strong>Legal authorities:</strong> When required by law or to protect our rights</li>
             </ul>
             <p className="mt-4">

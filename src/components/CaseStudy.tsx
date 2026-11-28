@@ -2,8 +2,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { TrendingDown, PoundSterling, Leaf, Package } from "lucide-react";
+import { useDownload } from "@/components/DownloadGate";
+import { downloads } from "@/data/products";
 
 const CaseStudy = () => {
+  const { requestDownload } = useDownload();
   const stats = [
   { icon: Package, label: "Sieve-rejected assessed", value: "500–600 kg" },
   { icon: TrendingDown, label: "Confirmed recoverable", value: "50%" },
@@ -47,10 +50,8 @@ const CaseStudy = () => {
           <Button asChild variant="hero" size="lg">
             <Link to="/contact">{"Get in touch"}</Link>
           </Button>
-          <Button asChild variant="outline" size="lg">
-            <a href="/NCHG-AMRC-Ti64-10-90-report.pdf" target="_blank" rel="noopener noreferrer">
-              {"Download the AMRC report"}
-            </a>
+          <Button variant="outline" size="lg" onClick={() => requestDownload(downloads.amrcReport)}>
+            Download the AMRC report
           </Button>
         </div>
       </div>

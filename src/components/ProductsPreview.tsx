@@ -3,8 +3,10 @@ import { ArrowRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import StockBadge from "@/components/StockBadge";
 import { getGrades, getSizes, getProHeadlines, downloads } from "@/data/products";
+import { useDownload } from "@/components/DownloadGate";
 
 const ProductsPreview = () => {
+  const { requestDownload } = useDownload();
   const grades = getGrades();
   const sizes = getSizes();
   const pro = getProHeadlines();
@@ -73,11 +75,9 @@ const ProductsPreview = () => {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </Button>
-          <Button asChild variant="outline" size="lg">
-            <a href={downloads.flyer} target="_blank" rel="noopener noreferrer">
-              <Download className="w-4 h-4" />
-              {"Product flyer (PDF)"}
-            </a>
+          <Button variant="outline" size="lg" onClick={() => requestDownload(downloads.flyer)}>
+            <Download className="w-4 h-4" />
+            Product flyer (PDF)
           </Button>
         </div>
       </div>

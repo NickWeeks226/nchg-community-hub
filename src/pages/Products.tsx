@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Download, FileText } from "lucide-react";
 import Footer from "@/components/Footer";
 import StockBadge from "@/components/StockBadge";
+import { useDownload } from "@/components/DownloadGate";
 import { Button } from "@/components/ui/button";
 import { getGrades, getSizes, getProHeadlines, getPowderServices, getScrapLine, downloads } from "@/data/products";
 
@@ -15,6 +16,7 @@ const SectionTitle = ({ n, children }: { n: string; children: ReactNode }) => (
 );
 
 const Products = () => {
+  const { requestDownload } = useDownload();
   const grades = getGrades();
   const sizes = getSizes();
   const pro = getProHeadlines();
@@ -39,9 +41,9 @@ const Products = () => {
   ];
 
   const files = [
-    { href: downloads.flyer, title: "Product flyer", text: "The Ti-6Al-4V range and services on one page." },
-    { href: downloads.proOnePager, title: "Grade 23 Pro one-pager", text: "Chemistry and head-to-head test results against Grade 23." },
-    { href: downloads.amrcReport, title: "AMRC Ti64 10–90 µm report", text: "Independent build and test results for wide-PSD powder." },
+    { item: downloads.flyer, title: "Product flyer", text: "The Ti-6Al-4V range and services on one page." },
+    { item: downloads.proOnePager, title: "Grade 23 Pro one-pager", text: "Chemistry and head-to-head test results against Grade 23." },
+    { item: downloads.amrcReport, title: "AMRC Ti64 10–90 µm report", text: "Independent build and test results for wide-PSD powder." },
   ];
 
   return (
@@ -145,11 +147,9 @@ const Products = () => {
               ))}
             </div>
 
-            <Button asChild variant="default" size="lg">
-              <a href={downloads.proOnePager} target="_blank" rel="noopener noreferrer">
-                <Download className="w-4 h-4" />
-                {"Full test data (PDF)"}
-              </a>
+            <Button variant="default" size="lg" onClick={() => requestDownload(downloads.proOnePager)}>
+              <Download className="w-4 h-4" />
+              Full test data (PDF)
             </Button>
           </div>
         </section>
@@ -191,12 +191,11 @@ const Products = () => {
             <SectionTitle n="04">{"Downloads"}</SectionTitle>
             <div className="grid md:grid-cols-3 gap-6">
               {files.map((f) => (
-                <a
-                  key={f.href}
-                  href={f.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group bg-card border border-border rounded-lg p-6 flex gap-4 items-start hover:shadow-elegant transition-shadow"
+                <button
+                  type="button"
+                  key={f.item.key}
+                  onClick={() => requestDownload(f.item)}
+                  className="group text-left bg-card border border-border rounded-lg p-6 flex gap-4 items-start hover:shadow-elegant transition-shadow"
                 >
                   <FileText className="w-8 h-8 text-primary shrink-0" />
                   <div>
@@ -204,7 +203,7 @@ const Products = () => {
                     <p className="text-sm text-foreground/75">{f.text}</p>
                     <p className="text-xs text-muted-foreground mt-2">PDF</p>
                   </div>
-                </a>
+                </button>
               ))}
             </div>
           </div>

@@ -10,6 +10,14 @@
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://nchg.co.uk%{REQUEST_URI} [L,R=301]
 
+  # PDFs, the download log and settings live in /private and are only
+  # reachable through /api/download.php, never directly.
+  RewriteRule ^private(/|$) - [F,L]
+
+  # Old direct PDF links now go to the products page, where the
+  # download form is.
+  RewriteRule ^(downloads/.*|NCHG-AMRC-Ti64-10-90-report)\.pdf$ https://nchg.co.uk/products [L,R=301]
+
   # Single-page app: serve index.html for any path that isn't a real file
   # or folder, so /contact, /privacy-policy etc. work when opened directly.
   RewriteRule ^index\.html$ - [L]

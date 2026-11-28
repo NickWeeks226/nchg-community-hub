@@ -9,6 +9,9 @@
 #   IONOS_REMOTE_DIR     folder on the server that holds the site.
 #                        Defaults to /nchg. Use / if the SFTP user is
 #                        restricted to the nchg folder (recommended).
+#   DOWNLOAD_NOTIFY_TO   comma-separated email addresses that receive each
+#                        PDF download request. If unset, the script falls
+#                        back to the public contact address.
 
 name: Deploy to IONOS
 
@@ -43,10 +46,16 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Write the download notification list
+        env:
+          NOTIFY_TO: ${{ vars.DOWNLOAD_NOTIFY_TO }}
+        run: printf '%s' "$NOTIFY_TO" > dist/private/notify.txt
+
       - name: Check the build output
         run: |
           test -f dist/index.html
           test -f dist/.htaccess
+          test -f dist/api/download.php
           ls -la dist
 
       - name: Install lftp
@@ -74,12 +83,13 @@ jobs:
           fi
 
           # Upload changed files and remove files that are no longer in the build.
-          lftp --env-password -u "$SFTP_USER" -e "$SETTINGS; mirror --reverse --delete --verbose=1 --parallel=4 dist/ '$REMOTE_DIR/'; bye" "sftp://$SFTP_HOST"
+          # private/log/ is written by the server (download log), so never touch it.
+          lftp --env-password -u "$SFTP_USER" -e "$SETTINGS; mirror --reverse --delete --verbose=1 --parallel=4 --exclude '^private/log/' dist/ '$REMOTE_DIR/'; bye" "sftp://$SFTP_HOST"
 
       - name: Check the live site
         run: |
           sleep 5
-          for path in / /contact /nchg-logo.png /ga.js; do
+          for path in / /contact /products /nchg-logo.png /ga.js; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "https://nchg.co.uk$path")
             echo "$path -> $code"
             if [ "$code" != "200" ]; then echo "::error::$path returned $code"; exit 1; fi
@@ -88,3 +98,7 @@ jobs:
           code=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "https://www.nchg.co.uk/contact")
           echo "www -> $code"
           if [ "$code" != "301 https://nchg.co.uk/contact" ]; then echo "::error::www redirect returned $code"; exit 1; fi
+          # The PDFs must not be reachable directly
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://nchg.co.uk/private/files/NCHG-product-flyer.pdf")
+          echo "private file -> $code"
+          if [ "$code" != "403" ]; then echo "::error::private PDF returned $code, expected 403"; exit 1; fi
