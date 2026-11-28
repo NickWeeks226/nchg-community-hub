@@ -15,7 +15,7 @@ const PrivacyPolicy = () => {
         
         <div className="prose prose-slate max-w-none space-y-6 text-muted-foreground">
           <p className="text-sm text-muted-foreground">
-            <strong>Last updated:</strong> {new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}
+            <strong>Last updated:</strong> 28 November 2026
           </p>
 
           <section className="space-y-4">
@@ -41,16 +41,15 @@ const PrivacyPolicy = () => {
 
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold text-foreground">3. Information We Collect</h2>
-            <p>We collect personal data that you provide to us directly through:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li><strong>Contact forms:</strong> When you contact us via forms on our website, we collect your name, email address, and message content.</li>
-              <li><strong>Newsletter subscriptions:</strong> Your email address when you subscribe to our updates.</li>
-              <li><strong>User accounts:</strong> Information you provide when creating an account, including authentication details.</li>
-            </ul>
+            <p>
+              Our website does not have forms, user accounts, or a newsletter sign-up. We collect personal data that you
+              provide to us directly when you contact us by email or telephone, such as your name, email address, phone number,
+              and the content of your message.
+            </p>
             <p className="mt-4">We also automatically collect:</p>
             <ul className="list-disc pl-6 space-y-2">
-              <li><strong>Analytics data:</strong> We use Google Analytics 4 (GA4) and Google Search Console (GSC) to understand how visitors use our website. This includes information such as pages visited, time spent on site, device type, and general location data.</li>
-              <li><strong>Technical data:</strong> IP addresses, browser types, and device information for security and functionality purposes.</li>
+              <li><strong>Analytics data:</strong> If you accept analytics cookies, we use Google Analytics 4 (GA4) to understand how visitors use our website. This includes information such as pages visited, time spent on site, device type, and general location data. We also use Google Search Console (GSC), which reports on how our website appears in Google search results.</li>
+              <li><strong>Technical data:</strong> Our web host keeps standard server logs, including IP addresses, browser types, and device information, for security and functionality purposes.</li>
             </ul>
           </section>
 
@@ -59,14 +58,13 @@ const PrivacyPolicy = () => {
             <p>We use your personal data for the following purposes:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>To respond to your enquiries and provide customer support</li>
-              <li>To send you newsletters and updates (only if you've opted in)</li>
-              <li>To improve our website and services through analytics</li>
+              <li>To improve our website and services through analytics (only if you've accepted analytics cookies)</li>
               <li>To comply with legal obligations</li>
               <li>To protect our business and prevent fraud</li>
             </ul>
             <p className="mt-4">
-              <strong>Legal basis:</strong> We process your data based on consent (for marketing communications), contractual necessity 
-              (to provide services you've requested), legitimate interests (to improve our services and website), and legal obligations.
+              <strong>Legal basis:</strong> We process your data based on consent (for analytics cookies), contractual necessity
+              (to provide services you've requested), legitimate interests (to respond to your enquiries and keep our website secure), and legal obligations.
             </p>
           </section>
 
@@ -74,8 +72,7 @@ const PrivacyPolicy = () => {
             <h2 className="text-2xl font-semibold text-foreground">5. Data Retention</h2>
             <p>We retain your personal data only for as long as necessary to fulfil the purposes outlined in this Privacy Policy:</p>
             <ul className="list-disc pl-6 space-y-2">
-              <li><strong>Contact form enquiries:</strong> Up to 2 years from the date of submission</li>
-              <li><strong>User accounts:</strong> Until you request deletion or your account is inactive for 3 years</li>
+              <li><strong>Enquiries by email or telephone:</strong> Up to 2 years from the date of your last contact</li>
               <li><strong>Analytics data:</strong> Retained for 26 months in Google Analytics (standard retention period)</li>
               <li><strong>Legal compliance data:</strong> Retained as required by applicable law</li>
             </ul>
@@ -85,7 +82,7 @@ const PrivacyPolicy = () => {
             <h2 className="text-2xl font-semibold text-foreground">6. Data Sharing</h2>
             <p>We do not sell your personal data. We may share your data with:</p>
             <ul className="list-disc pl-6 space-y-2">
-              <li><strong>Service providers:</strong> Google (for analytics), authentication providers, and hosting services that help us operate our website</li>
+              <li><strong>Service providers:</strong> Google (for analytics), our web hosting provider, and our email provider, which help us operate our website and business</li>
               <li><strong>Legal authorities:</strong> When required by law or to protect our rights</li>
             </ul>
             <p className="mt-4">

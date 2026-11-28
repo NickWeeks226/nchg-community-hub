@@ -15,7 +15,7 @@ const CookiesPolicy = () => {
         
         <div className="prose prose-slate max-w-none space-y-6 text-muted-foreground">
           <p className="text-sm text-muted-foreground">
-            <strong>Last updated:</strong> {new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}
+            <strong>Last updated:</strong> 28 November 2026
           </p>
 
           <section className="space-y-4">
@@ -49,18 +49,17 @@ const CookiesPolicy = () => {
               <div>
                 <h3 className="text-xl font-semibold text-foreground mb-2">Essential Cookies</h3>
                 <p>
-                  These cookies are necessary for the website to function properly. They enable core functionality such as security, 
-                  authentication, and session management. Without these cookies, certain services cannot be provided.
+                  Our website does not have user accounts or logins, so it does not use authentication or session cookies.
+                  The only essential item is a record of your cookie choice, stored in your browser so we don't ask you again
+                  on every page.
                 </p>
                 <div className="bg-muted/30 p-4 rounded-lg mt-2">
                   <p><strong>Examples:</strong></p>
                   <ul className="list-disc pl-6 mt-2 space-y-1">
-                    <li>Authentication cookies (to keep you logged in)</li>
-                    <li>Security cookies (to detect authentication abuse)</li>
-                    <li>Session cookies (to maintain your session state)</li>
+                    <li>Your cookie consent choice (stored in your browser's local storage)</li>
                   </ul>
-                  <p className="mt-2"><strong>Duration:</strong> Session or up to 1 year</p>
-                  <p><strong>Can be disabled:</strong> No (required for website functionality)</p>
+                  <p className="mt-2"><strong>Duration:</strong> Until you clear your browser data</p>
+                  <p><strong>Can be disabled:</strong> No (required to remember your cookie choice)</p>
                 </div>
               </div>
 
@@ -100,11 +99,10 @@ const CookiesPolicy = () => {
                 <div className="bg-muted/30 p-4 rounded-lg mt-2">
                   <p><strong>Examples:</strong></p>
                   <ul className="list-disc pl-6 mt-2 space-y-1">
-                    <li>Cookie consent preferences</li>
-                    <li>Language preferences</li>
-                    <li>Display settings (e.g., dark mode)</li>
+                    <li>Language preference (English or German)</li>
+                    <li>Spelling preference (UK or US English)</li>
                   </ul>
-                  <p className="mt-2"><strong>Duration:</strong> Up to 1 year</p>
+                  <p className="mt-2"><strong>Duration:</strong> Until you clear your browser data (stored in your browser's local storage)</p>
                   <p><strong>Can be disabled:</strong> Yes, though this may affect functionality</p>
                 </div>
               </div>
